@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Projet Veille Base de Données</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <p>Technologie & Innovation</p>
+    <h1>Projet Veille Base de Données</h1>
+  </header>
+
+  <main>
+
+    <div class="card">
+      <h2>Qu'est-ce qu'une base de données ?</h2>
+      <p class="definition-text">
+        Une <strong>base de données</strong> est un système organisé permettant de <strong>stocker, gérer et récupérer des informations</strong> de manière structurée et efficace.<br><br>
+        Elle agit comme un <strong>entrepôt intelligent</strong> : elle organise les données selon des règles précises afin que les applications puissent les lire et les modifier rapidement, sans avoir à gérer leur stockage physique.<br><br>
+        On peut comparer une base de données à une <strong>bibliothèque bien rangée</strong> : chaque livre a sa place, un catalogue permet de le retrouver, et plusieurs personnes peuvent le consulter en même temps.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Points clés sur MySQL, SQLite et MongoDB</h2>
+      <ul class="points-list">
+        <li>
+          <strong>MySQL</strong> — Système de gestion relationnel (SGBDR) open source fonctionnant en mode client-serveur. Pilier du développement web traditionnel, reconnu pour sa fiabilité et sa maturité.
+        </li>
+        <li>
+          <strong>SQLite</strong> — Base de données relationnelle légère et embarquée. Sans serveur, elle s'intègre directement à l'application sous forme d'un simple fichier sur le disque.
+        </li>
+        <li>
+          <strong>MongoDB</strong> — Leader des bases NoSQL orientées documents. Les données sont stockées en JSON/BSON sans schéma fixe, offrant une grande flexibilité pour les projets modernes.
+        </li>
+        <li>
+          <strong>ACID vs NoSQL</strong> — MySQL garantit des transactions fiables (ACID) ; MongoDB privilégie la flexibilité et la scalabilité horizontale ; SQLite excelle dans les usages hors-ligne.
+        </li>
+        <li>
+          <strong>Choisir la bonne base</strong> — Le choix dépend du contexte : intégrité des données, volume, structure du projet, besoin de scalabilité ou fonctionnement hors-ligne.
+        </li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>MySQL : Applications web et e-commerce</h2>
+      <p class="definition-text">
+        MySQL est le couteau suisse du web traditionnel. Il est idéal lorsque la structure des données est stable et que l'intégrité est primordiale.<br><br>
+        Dans le e-commerce, il gère parfaitement les catalogues produits, les paniers d'achat, les profils utilisateurs et l'historique des commandes. Des plateformes comme Magento l'utilisent massivement. La majorité des CMS — WordPress, Drupal, Joomla! — reposent également sur MySQL pour stocker articles, commentaires et configurations.<br><br>
+        Grâce à son moteur <strong>InnoDB</strong>, il garantit des transactions <strong>ACID</strong> fiables, indispensables pour les applications bancaires, de réservation ou de gestion de stock. Son langage <strong>SQL standardisé</strong> et son écosystème mature (MySQL Workbench, bibliothèques multi-langages) en font un partenaire de développement solide et structurant.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>MongoDB : Big Data et applications modernes</h2>
+      <p class="definition-text">
+        MongoDB brille dans les environnements où les données évoluent rapidement et doivent passer à l'échelle facilement.<br><br>
+        Pour les <strong>applications mobiles et web temps réel</strong> comme les réseaux sociaux, sa nature sans schéma permet d'ajouter de nouvelles fonctionnalités sans modifier toute la base. Il est également parfait pour les <strong>catalogues produits</strong> où chaque article a des attributs très différents (une voiture n'a pas les mêmes caractéristiques qu'un vêtement).<br><br>
+        Dans le domaine de l'<strong>IoT et de l'analytique</strong>, il peut ingérer d'énormes volumes de données provenant de capteurs à très grande vitesse. Son format <strong>JSON natif</strong> correspond directement aux objets JavaScript de l'application, éliminant la friction de l'ORM. Il est conçu pour <strong>scaler horizontalement</strong> (sharding), permettant de gérer la croissance sans réarchitecture douloureuse.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>SQLite : Embarqué, mobile et hors-ligne</h2>
+      <p class="definition-text">
+        SQLite est partout, souvent là où on ne l'attend pas. Sa philosophie "zéro configuration" le rend indispensable pour les applications fonctionnant hors-ligne.<br><br>
+        C'est la <strong>base de données par défaut</strong> sur iOS et Android pour stocker paramètres, messages et cache localement. Les navigateurs web l'utilisent pour gérer l'historique et les cookies. Les logiciels de gestion légers l'embarquent pour sauvegarder les données dans un <strong>fichier unique et portable</strong>.<br><br>
+        Pour les <strong>développeurs</strong>, il est un allié précieux en phase de test : il suffit d'ajouter une bibliothèque et de pointer vers un fichier, sans installer de serveur. Une architecture <strong>local-first</strong> (comme une application de caisse) utilise SQLite en local, puis synchronise avec un serveur central MySQL ou MongoDB une fois la connexion rétablie.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Forces et faiblesses comparées</h2>
+      <p class="definition-text">
+        <strong>MySQL</strong> se distingue par son respect des normes ACID, son langage SQL universel, sa sécurité granulaire et son écosystème très mature. En revanche, son schéma rigide rend les modifications de structure coûteuses, et sa scalabilité reste principalement verticale. Les jointures très lourdes peuvent le ralentir.<br><br>
+        <strong>MongoDB</strong> offre une flexibilité de schéma remarquable, une scalabilité horizontale native et de très bonnes performances en écriture. Ses points faibles sont sa consommation élevée en RAM, une gestion des transactions multi-documents plus complexe, et des requêtes d'agrégation parfois verbeuses.<br><br>
+        <strong>SQLite</strong> impressionne par sa simplicité, sa portabilité et son autonomie totale. Il est cependant inadapté aux sites à fort trafic (un seul processus d'écriture à la fois), ne propose pas de gestion d'utilisateurs, et n'est pas conçu pour être accédé par plusieurs clients simultanés sur un réseau.
+      </p>
+    </div>
+
+  </main>
+
+</body>
+</html>
